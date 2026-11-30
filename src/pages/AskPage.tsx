@@ -78,7 +78,7 @@ export function AskPage() {
   const error = recorderError ?? requestError
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f2f0e8] px-5 py-8 sm:px-8 sm:py-12">
+    <main className="ask-page relative min-h-screen overflow-hidden bg-[#f2f0e8] px-5 py-8 sm:px-8 sm:py-12">
       <div className="pointer-events-none absolute -right-24 -top-36 h-96 w-96 rounded-full bg-[#d6dfcf] blur-3xl" /><div className="pointer-events-none absolute -bottom-44 -left-32 h-96 w-96 rounded-full bg-[#e6d8c3] blur-3xl" />
       <div className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-3xl flex-col">
         <header className="flex items-center justify-between gap-4"><a href="/" className="font-display text-lg font-extrabold tracking-tight text-[#1d3828]">JLB<span className="text-[#b35e46]">.</span></a><AuthControls /></header>

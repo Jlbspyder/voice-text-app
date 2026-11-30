@@ -98,23 +98,19 @@ app.post("/api/ask-text", async (request, response, next) => {
         {
           role: "system" as const,
           content:
-            "Answer the user's question clearly and accurately. Use the previous messages as context for follow-up questions. Be concise unless detail is needed. Do not ask a follow-up question.",
+            `Answer the user's question clearly and accurately. Today's date is ${new Date().toISOString().slice(0, 10)} (UTC). Use browser search whenever the answer depends on current or recent information. Cite the sources you use with Markdown links. If search fails, explain that you could not verify the latest information rather than guessing. Use the previous messages as context for follow-up questions. Be concise unless detail is needed. Do not ask a follow-up question.`,
         },
         ...contextMessages,
         { role: "user" as const, content: question },
       ];
-    const primaryModel = process.env.GROQ_TEXT_MODEL ?? "groq/compound";
-    let result;
-    try {
-      result = await groq.chat.completions.create({ model: primaryModel, messages });
-    } catch (error) {
-      if (getApiStatus(error) !== 413 || !primaryModel.startsWith("groq/compound")) throw error;
-      console.warn("Groq Compound returned 413; retrying with Compound Mini.");
-      result = await groq.chat.completions.create({
-        model: "groq/compound-mini",
-        messages,
-      });
-    }
+    const primaryModel = process.env.GROQ_TEXT_MODEL?.trim() || "openai/gpt-oss-120b";
+    const result = await groq.chat.completions.create({
+      model: primaryModel,
+      messages,
+      tools: [{ type: "browser_search" }],
+      tool_choice: "auto",
+      reasoning_effort: "low",
+    });
     const answer = result.choices[0]?.message.content?.trim();
     if (!answer) {
       response.status(502).json({ error: "Groq returned an empty answer. Please try again." });
