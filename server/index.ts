@@ -6,6 +6,7 @@ import express, {
   type Response,
 } from "express";
 import Groq from "groq-sdk";
+import { answerWithTools, timeInstructions } from "./answer.js";
 
 interface HistoryTurn {
   question: string;
@@ -94,25 +95,17 @@ app.post("/api/ask-text", async (request, response, next) => {
       { role: "user" as const, content: turn.question },
       { role: "assistant" as const, content: turn.answer },
     ]);
-    const now = new Date();
     const messages = [
         {
           role: "system" as const,
           content:
-            `Answer the user's question clearly and accurately. The current server clock at request time is ${now.toISOString()} (UTC). For current time or date questions anywhere in the world, convert this timestamp to the requested location's time zone, accounting for daylight saving time and date changes. Use browser search to verify time zone rules if needed, but do not use stale web timestamps as the current clock. Never assume the user's location or time zone. If the requested location is missing or ambiguous, ask which city or time zone they mean. Never invent a time. Use browser search whenever other answers depend on current or recent information. Cite the sources you use with Markdown links. If search fails, explain that you could not verify the latest information rather than guessing. Use the previous messages as context for follow-up questions. Be concise unless detail is needed. Do not ask a follow-up question unless the time zone needs clarification.`,
+            `Answer the user's question clearly and accurately. ${timeInstructions} Use browser search whenever other answers depend on current or recent information. Cite the sources you use with Markdown links. If search fails, explain that you could not verify the latest information rather than guessing. Use the previous messages as context for follow-up questions. Be concise unless detail is needed.`,
         },
         ...contextMessages,
         { role: "user" as const, content: question },
       ];
     const primaryModel = process.env.GROQ_TEXT_MODEL?.trim() || "openai/gpt-oss-120b";
-    const result = await groq.chat.completions.create({
-      model: primaryModel,
-      messages,
-      tools: [{ type: "browser_search" }],
-      tool_choice: "auto",
-      reasoning_effort: "low",
-    });
-    const answer = result.choices[0]?.message.content?.trim();
+    const answer = await answerWithTools(groq, primaryModel, messages);
     if (!answer) {
       response.status(502).json({ error: "Groq returned an empty answer. Please try again." });
       return;

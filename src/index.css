@@ -81,6 +81,23 @@ button { font: inherit; }
 }
 .conversation-card { box-shadow: 0 7px 0 rgba(34, 34, 34, .035); overflow-wrap: anywhere; }
 .question-form textarea { min-height: 130px; }
+.chat-turn + .chat-turn { margin-top: 40px; }
+.chat-question {
+  width: fit-content;
+  max-width: 65%;
+  margin-left: auto;
+  padding: 14px 20px;
+  border-radius: 24px 24px 6px 24px;
+  background: #eee8fa;
+  overflow-wrap: anywhere;
+}
+.chat-answer {
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.chat-answer pre { max-width: 100%; overflow-x: auto; }
 button, a, textarea, input { -webkit-tap-highlight-color: transparent; }
 button:not(:disabled) { cursor: pointer; }
 ::selection { color: #222222; background: #cbbcf0; }

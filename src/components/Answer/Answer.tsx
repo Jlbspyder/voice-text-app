@@ -3,8 +3,8 @@ import remarkGfm from 'remark-gfm'
 
 export function Answer({ answer, headingId = 'answer-heading' }: { answer: string; headingId?: string }) {
   return (
-    <section className="pt-7" aria-labelledby={headingId}>
-      <p id={headingId} className="mb-3 text-xs font-bold uppercase tracking-[.2em] text-[#6c776f]">Answer</p>
+    <section className="chat-answer" aria-labelledby={headingId}>
+      <h2 id={headingId} className="sr-only">Assistant response</h2>
       <div className="text-base leading-8 text-[#3b4940] sm:text-lg">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}

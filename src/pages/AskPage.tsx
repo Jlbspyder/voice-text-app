@@ -92,7 +92,7 @@ export function AskPage() {
           </>}
           <div className={`${turns.length > 0 ? 'mt-0' : 'mt-9'} w-full rounded-xl border border-white/80 bg-white/65 p-6 text-left shadow-[0_24px_70px_rgba(57,67,59,.10)] backdrop-blur-md sm:p-9`}>
             {turns.length > 0 && <div className="mb-7 flex items-center justify-between gap-4"><h2 className="font-display text-lg font-bold text-[#18271e]">Conversation</h2><button type="button" onClick={() => setTurns([])} disabled={isLoading || isRecording} className="text-xs font-bold text-[#8b3e31] underline decoration-[#d8a99e] underline-offset-4 disabled:cursor-not-allowed disabled:opacity-50">Clear history</button></div>}
-            {turns.map((turn, index) => <article key={turn.id} className={index > 0 ? 'mt-9 border-t border-[#d8d5c9] pt-9' : ''}><Transcript question={turn.question} headingId={`question-${turn.id}`} /><Answer answer={turn.answer} headingId={`answer-${turn.id}`} /></article>)}
+            {turns.map((turn) => <article key={turn.id} className="chat-turn"><Transcript question={turn.question} headingId={`question-${turn.id}`} /><Answer answer={turn.answer} headingId={`answer-${turn.id}`} /></article>)}
             {isLoading && <div className={turns.length ? 'mt-9 border-t border-[#d8d5c9] pt-9' : ''}><LoadingIndicator /></div>}
             {!isLoading && turns.length === 0 && !error && <p className="py-7 text-center text-sm leading-6 text-[#7b837e]">Your questions and answers will appear here.</p>}
             {error && !isLoading && <div role="alert" className="rounded-2xl border border-[#e8b9ad] bg-[#fff2ed] px-5 py-4 text-sm leading-6 text-[#8b3e31]">{error}</div>}
